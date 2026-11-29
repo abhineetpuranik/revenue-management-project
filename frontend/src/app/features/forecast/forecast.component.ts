@@ -28,6 +28,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ChartConfiguration, ScriptableContext, ChartDataset } from 'chart.js';
 
 import { ApiService } from '../../core/api.service';
+import { getProductName } from '../../core/product-names';
 import type {
   ForecastDataPoint,
   ForecastMetrics,
@@ -66,6 +67,8 @@ const CATEGORIES = ['All', 'Staples', 'Personal Care', 'Electronics', 'Clothing'
 export class ForecastComponent implements OnInit {
   private api = inject(ApiService);
   private destroyRef = inject(DestroyRef);
+
+  protected readonly getProductName = getProductName;
 
   // ── Product catalog ───────────────────────────────────────────────────
   products = signal<Product[]>([]);

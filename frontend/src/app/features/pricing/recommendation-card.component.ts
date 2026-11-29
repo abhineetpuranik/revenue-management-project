@@ -12,6 +12,7 @@ import { Component, computed, input } from '@angular/core';
 import { ChartConfiguration, ChartDataset } from 'chart.js';
 
 import type { PricingRecommendation } from '../../core/models/api.models';
+import { getProductName } from '../../core/product-names';
 import { CardComponent } from '../../shared/components/card.component';
 import { ChartWrapperComponent } from '../../shared/components/chart-wrapper.component';
 
@@ -190,7 +191,7 @@ export class RecommendationCardComponent {
   caption = computed(() => {
     const r = this.recommendation();
     if (!r) return 'RECOMMENDATION';
-    return `${r.product_id} — Pricing Recommendation`;
+    return `${getProductName(r.product_id)} — Pricing Recommendation`;
   });
 
   isIncrease = computed(() => {

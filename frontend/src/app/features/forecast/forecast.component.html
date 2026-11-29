@@ -29,7 +29,7 @@
   <div class="forecast-main">
 
     <!-- Chart -->
-    <app-card [caption]="selectedProduct() ? selectedProduct()!.product_id + ' — Weekly Demand' : 'SELECT A PRODUCT'">
+    <app-card [caption]="selectedProduct() ? getProductName(selectedProduct()!.product_id) + ' — Weekly Demand' : 'SELECT A PRODUCT'">
       <div class="chart-area">
         @if (forecastLoading()) {
           <app-loading-state message="Loading forecast…" />

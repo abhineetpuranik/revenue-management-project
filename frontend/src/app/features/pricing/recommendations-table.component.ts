@@ -13,6 +13,7 @@
 import { Component, computed, input, output } from '@angular/core';
 
 import type { PricingRecommendationsResponse, PricingRecommendation } from '../../core/models/api.models';
+import { getProductName } from '../../core/product-names';
 import { CardComponent } from '../../shared/components/card.component';
 import { EmptyStateComponent } from '../../shared/components/empty-state.component';
 import { ErrorStateComponent } from '../../shared/components/error-state.component';
@@ -55,9 +56,12 @@ const CURRENCY_SYMBOL = '₹';
                   (keydown.enter)="selectProduct.emit(row.product_id)"
                   [tabindex]="0"
                   role="button"
-                  [attr.aria-label]="'Select product ' + row.product_id"
+                  [attr.aria-label]="'Select product ' + getProductName(row.product_id)"
                 >
-                  <td class="mono rec-row__id">{{ row.product_id }}</td>
+                  <td class="mono rec-row__id">
+                    <span class="rec-row__name">{{ getProductName(row.product_id) }}</span>
+                    <span class="rec-row__pid">{{ row.product_id }}</span>
+                  </td>
                   <td class="mono">{{ row.category }}</td>
                   <td class="mono cell--number">{{ CURRENCY_SYMBOL }}{{ formatNum(row.current_price) }}</td>
                   <td class="mono cell--number">
@@ -134,6 +138,7 @@ export class RecommendationsTableComponent {
   retry = output<void>();
 
   protected readonly CURRENCY_SYMBOL = CURRENCY_SYMBOL;
+  protected readonly getProductName = getProductName;
 
   formatNum(n: number | null | undefined, decimals = 2): string {
     if (n == null) return '—';

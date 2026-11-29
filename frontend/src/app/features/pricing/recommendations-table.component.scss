@@ -50,6 +50,19 @@
   font-weight: var(--font-weight-bold);
 }
 
+.rec-row__name {
+  display: block;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-small);
+}
+
+.rec-row__pid {
+  display: block;
+  font-weight: normal;
+  font-size: 10px;
+  opacity: 0.5;
+}
+
 .cell--number,
 .data-table th.cell--number {
   text-align: right;

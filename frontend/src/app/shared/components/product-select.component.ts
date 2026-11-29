@@ -9,6 +9,7 @@ import { Component, computed, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import type { Product } from '../../core/models/api.models';
+import { getProductName } from '../../core/product-names';
 import { CardComponent } from './card.component';
 import { EmptyStateComponent } from './empty-state.component';
 import { ErrorStateComponent } from './error-state.component';
@@ -23,7 +24,7 @@ import { LoadingStateComponent } from './loading-state.component';
       <input
         type="search"
         class="product-search mono"
-        placeholder="Search P001…"
+        placeholder="Search products…"
         [value]="search()"
         (input)="search.set($any($event.target).value)"
         aria-label="Search products"
@@ -48,7 +49,10 @@ import { LoadingStateComponent } from './loading-state.component';
               (keydown.space)="select.emit(product.product_id)"
               [tabindex]="0"
             >
-              <span class="product-item__id">{{ product.product_id }}</span>
+              <span class="product-item__id">
+                <span class="product-item__name">{{ getProductName(product.product_id) }}</span>
+                <span class="product-item__pid">{{ product.product_id }}</span>
+              </span>
               <span class="product-item__price">{{ currencySymbol() }}{{ formatNum(product.base_price) }}</span>
             </li>
           }
@@ -109,6 +113,20 @@ import { LoadingStateComponent } from './loading-state.component';
 
     .product-item__id {
       font-weight: var(--font-weight-bold);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .product-item__name {
+      font-weight: var(--font-weight-bold);
+      font-size: var(--font-size-small);
+    }
+
+    .product-item__pid {
+      font-weight: normal;
+      font-size: 10px;
+      opacity: 0.55;
     }
 
     .product-item__price {
@@ -131,9 +149,17 @@ export class ProductSelectComponent {
   filtered = computed(() => {
     let list = this.products();
     const q = this.search().toLowerCase();
-    if (q) list = list.filter((p) => p.product_id.toLowerCase().includes(q));
+    if (q) {
+      list = list.filter(
+        (p) =>
+          p.product_id.toLowerCase().includes(q) ||
+          getProductName(p.product_id).toLowerCase().includes(q),
+      );
+    }
     return list;
   });
+
+  getProductName = getProductName;
 
   formatNum(n: number | undefined | null, decimals = 2): string {
     if (n == null) return '—';
